@@ -66,6 +66,14 @@ if (addrMatch) {
     assert(generatedChain !== undefined, `chain ${chainId} exists in addresses.ts`);
 
     if (generatedChain) {
+      const unexpected = Object.keys(generatedChain).filter(
+        (name) => !Object.hasOwn(expectedAddresses, name)
+      );
+      assert(
+        unexpected.length === 0,
+        `chain ${chainId} has no unexpected keys (found: ${unexpected.join(', ') || 'none'})`
+      );
+
       for (const [name, address] of Object.entries(expectedAddresses)) {
         assert(
           generatedChain[name] === address,
